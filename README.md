@@ -24,6 +24,24 @@ Use WuWa APR as your game shortcut. It launches the game, reads the screen with 
 - **Login screen?** Stops there, so you can log in yourself (or auto-login, up to you).
 - **Already in game?** Detects your UID on screen and closes itself.
 
+```mermaid
+graph LR
+    AP@{ shape: "stadium", label: "App Start" } --> GR{Game Running?}
+    GR -->|"YES"| PS{Patch Screen Detected?}
+    GR -->|"YES"| UID{UID Detected?}
+    UID -->|"YES"| CA@{ shape: "stadium", label: "Close the App" }
+    GR -->|"NO"| SG@{ shape: "delay", label: "Start the Game" }
+    SG --> GR
+    PS -->|"YES"| RG@{ shape: "delay", label: "Restart Game" }
+    RG --> PS
+    PS -->|"NO"| LS{Login Screen Detected?}
+    LS -->|"YES"| AL["Auto-Login \n (If configured)"] --> CA@{ shape: "stadium", label: "App End" }
+	
+	linkStyle 0,1,2,3,6,9,10 stroke:#00BF63
+	linkStyle 4,8 stroke:#FF3131
+	linkStyle 5,7 stroke:#FF914D
+```
+
 ## Get started
 
 **You need:** Windows 10 (1809 or newer) or 11, 64-bit, and the Windows OCR pack for your game language
